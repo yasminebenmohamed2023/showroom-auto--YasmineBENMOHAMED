@@ -1,0 +1,27 @@
+<div class="search-container">
+  <div class="search-row">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        [(ngModel)]="searchQuery" 
+        (input)="onSearch()" 
+        name="searchQuery" 
+        type="text" 
+        class="search-input" 
+        placeholder="Rechercher une voiture (ex: BMW, Audi)..."
+      >
+    </div>
+  </div>
+  
+  <div class="sort-options">
+    <button 
+      *ngFor="let option of sortOptions" 
+      (click)="onSort(option.value)" 
+      [class.active]="sortBy === option.value"
+      class="sort-btn"
+    >
+      <i [class]="option.icon"></i>
+      {{ option.label }}
+    </button>
+  </div>
+</div>

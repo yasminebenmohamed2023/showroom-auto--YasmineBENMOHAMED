@@ -1,0 +1,117 @@
+:host {
+    display: block;
+}
+
+.home-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+app-search-bar {
+    margin-bottom: 24px;
+}
+
+.results-info {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.results-info h3 {
+  color: #2d3748;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.results-info h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: #4299e1;
+  border-radius: 3px;
+}
+
+.autos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.auto-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+}
+
+.auto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e0;
+}
+
+.auto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--secondary-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.auto-card:hover::before {
+  transform: scaleX(1);
+}
+
+.auto-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.auto-card:hover img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: 1.5rem;
+  background: linear-gradient(to bottom, #f7f7f7 0%, #e7e7e7 100%);
+}
+
+.card-title {
+  color: #2b6cb0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.card-text {
+  font-size: 16px;
+  color: var(--primary-color);
+  font-weight: bold;
+  margin-top: auto; /* Aligne le prix en bas */
+    margin-top: auto; /* Aligne le prix en bas */
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    grid-column: 1 / -1; /* S'étend sur toute la largeur de la grille */
+}

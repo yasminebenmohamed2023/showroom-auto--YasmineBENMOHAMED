@@ -1,0 +1,37 @@
+<div class="home-container fade-in">
+  <div class="container">
+    <app-search-bar 
+      (searchChange)="handleSearch($event)" 
+      (sortChange)="handleSort($event)">
+    </app-search-bar>
+
+    <div class="results-info">
+      <h3>{{ filteredAutos.length }} véhicule(s) disponible(s)</h3>
+    </div>
+
+    <div class="autos-grid">
+      @for(auto of filteredAutos; track auto.id) {
+        <div class="auto-card" (click)="showDetails(auto)">
+          <img [src]="'/' + auto.photo" class="card-img-top" [alt]="auto.brand + ' ' + auto.model">
+          <div class="card-body">
+            <h5 class="card-title">{{auto.brand}} {{auto.model}}</h5>
+            <p class="card-text">{{auto.price | currency:'TND'}}</p>
+            <span class="availability" [ngClass]="{
+              'bg-success': auto.availability > 3,
+              'bg-warning': auto.availability <= 3 && auto.availability > 0,
+              'bg-danger': auto.availability === 0
+            }">
+              {{ auto.availability > 0 ? (auto.availability + ' disponible(s)') : 'Rupture' }}
+            </span>
+          </div>
+        </div>
+      }
+      @empty {
+        <div class="no-results">
+          <p>❌ Aucun véhicule ne correspond à votre recherche.</p>
+          <button class="btn btn-primary" (click)="filteredAutos = allAutos">Réinitialiser les filtres</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

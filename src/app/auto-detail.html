@@ -1,0 +1,74 @@
+@if(auto) {
+<div class="detail-wrapper">
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+      <div class="col-12 col-md-5 d-flex justify-content-center">
+        <img [src]="'/' + auto.photo" class="detail-img" [alt]="auto.brand + ' ' + auto.model">
+      </div>
+      <div class="col-12 col-md-7">
+        <div class="detail-content">
+          <h2 class="detail-title">{{auto.brand}} - {{auto.model}}</h2>
+          <p class="detail-description">{{auto.description}}</p>
+          
+          <div class="detail-specs">
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="fas fa-tachometer-alt"></i>
+              </div>
+              <div>
+                <span class="spec-label">Puissance:</span>
+                <span class="spec-value">{{auto.power}}/10</span>
+              </div>
+            </div>
+            
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="fas fa-tag"></i>
+              </div>
+              <div>
+                <span class="spec-label">Prix:</span>
+                <span class="spec-value">{{auto.price | currency:'TND'}}/jour</span>
+              </div>
+            </div>
+            
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="fas fa-box-open"></i>
+              </div>
+              <div>
+                <span class="spec-label">Disponibilité:</span>
+                <span class="spec-value" [ngClass]="{
+                  'text-success': auto.availability > 3,
+                  'text-warning': auto.availability <= 3 && auto.availability > 0,
+                  'text-danger': auto.availability === 0
+                }">
+                  {{ auto.availability > 0 ? (auto.availability + ' disponible(s)') : 'Rupture de stock' }}
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center">
+            <button class="btn btn-primary me-3" (click)="reserver()" [disabled]="auto.availability === 0">
+              <i class="fas fa-calendar-check me-2"></i>Réserver maintenant
+            </button>
+            <a routerLink="/" class="btn btn-outline-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+@else {
+  <div class="container py-5 text-center">
+    <div class="alert alert-warning" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i>Véhicule non trouvé.
+    </div>
+    <a routerLink="/" class="btn btn-primary mt-3">
+      <i class="fas fa-home me-2"></i>Retour à l'accueil
+    </a>
+  </div>
+}
